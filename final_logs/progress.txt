@@ -1,0 +1,20 @@
+03:55:54  Flow started in D:/FPGA/RISC_V_SS_VIVADO_FINAL
+03:56:00  Project created: D:/FPGA/RISC_V_SS_VIVADO_FINAL/vivado/riscv_ss_final.xpr
+03:56:09  JTAG debug IP ready: riscv_vio (23 in / 11 out), riscv_ila (5 probes, 1024 samples)
+03:56:12  Simulation started: tb_fib
+03:56:23     x1=0x06197ecb (102334155)  x3=0  x20=0
+03:56:23     Memory[0x2000]=0x06197ecb
+03:56:23     Cycles=12570 Instructions=20505 Dual-issue cycles=8304
+03:56:23     RESULT: PASS - bench_fib: x1 = Fibonacci(40), memory and retirement count match
+03:56:23  Simulation PASSED: tb_fib
+03:56:25  Simulation started: tb_studio_suite
+03:56:37     STUDIO_SUITE_PASS: 13 directed/benchmark programs, both issue modes, registers and selected memory
+03:56:37  Simulation PASSED: tb_studio_suite
+03:56:37  Synthesis started (debug IP is synthesised first)
+04:02:45  Synthesis finished
+04:02:45  Implementation + bitstream started
+04:08:36  Implementation + bitstream finished
+04:09:29  Timing: WNS = 7.678 ns, WHS = 0.016 ns (both must be >= 0)
+04:09:29  Utilization: 16632 LUTs, 11364 flip-flops
+04:09:29  DONE. Bitstream: D:/FPGA/RISC_V_SS_VIVADO_FINAL/studio_build/basys3_top.bit  Probes: D:/FPGA/RISC_V_SS_VIVADO_FINAL/studio_build/basys3_top.ltx
+04:09:29  Next: source D:/FPGA/RISC_V_SS_VIVADO_FINAL/PROGRAM_BOARD.tcl

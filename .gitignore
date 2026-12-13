@@ -1,0 +1,10 @@
+vivado/
+*.jou
+*.log
+*.str
+.Xil/
+xsim.dir/
+*.wdb
+*.vcd
+*.vvp
+__pycache__/

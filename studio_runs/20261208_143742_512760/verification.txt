@@ -1,0 +1,1 @@
+PASS: registers, retirement, issue mode and selected BRAM words match reference

@@ -1,0 +1,40 @@
+00000000  00002fb7  la   x31, buf             # data buffer (in .data, not at address 0)
+00000004  000f8f93     (cont.)
+00000008  00100093  li   x1, 1
+0000000c  00200113  li   x2, 2
+00000010  002081b3  add  x3, x1, x2          # pair: independent li's before, this one depends on both
+00000014  00118233  add  x4, x3, x1          # RAW on previous instruction (cannot pair)
+00000018  003202b3  add  x5, x4, x3          # needs x4 (EX/MEM) and x3 (MEM/WB)
+0000001c  00428333  add  x6, x5, x4          # chain
+00000020  005303b3  add  x7, x6, x5
+00000024  00638433  add  x8, x7, x6
+00000028  00a00493  addi x9, x0, 10
+0000002c  01400513  addi x10, x0, 20
+00000030  00a485b3  add  x11, x9, x10        # consumes lane A + lane B results of the previous pair
+00000034  00950633  add  x12, x10, x9
+00000038  40c586b3  sub  x13, x11, x12
+0000003c  00100713  addi x14, x0, 1
+00000040  00200713  addi x14, x0, 2
+00000044  00370713  addi x14, x14, 3
+00000048  00700793  addi x15, x0, 7
+0000004c  00800793  addi x15, x0, 8
+00000050  00f78833  add  x16, x15, x15
+00000054  06408013  addi x0, x1, 100
+00000058  001008b3  add  x17, x0, x1
+0000005c  00000933  add  x18, x0, x0
+00000060  03700993  addi x19, x0, 55
+00000064  00100a13  addi x20, x0, 1
+00000068  00200a93  addi x21, x0, 2
+0000006c  01498b33  add  x22, x19, x20
+00000070  00300b93  addi x23, x0, 3
+00000074  00400c13  addi x24, x0, 4
+00000078  00500c93  addi x25, x0, 5
+0000007c  01998d33  add  x26, x19, x25       # producer 4 instrs earlier -> register file read
+00000080  12300d93  addi x27, x0, 0x123
+00000084  01bfa023  sw   x27, 0(x31)
+00000088  45600e13  addi x28, x0, 0x456
+0000008c  00000013  nop
+00000090  01cfa223  sw   x28, 4(x31)
+00000094  000fae83  lw   x29, 0(x31)
+00000098  004faf03  lw   x30, 4(x31)
+0000009c  00100073  ebreak

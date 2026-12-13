@@ -1,0 +1,13 @@
+t01_alu
+t02_forward
+t03_loaduse
+t04_memory
+t05_branch
+t06_jump
+t07_muldiv
+t08_halt
+t09_pairs
+t10_system
+wave_demo
+bench_independent
+bench_dependent
